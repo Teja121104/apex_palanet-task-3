@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Styling and JavaScript Project</title>
+  <style>
+    /* --------- Global Styling --------- */
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #f3e5f5, #e8f5e9);
+      color: #333;
+    }
+
+    header {
+      background: #6a1b9a;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    section {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    section:hover {
+      transform: translateY(-5px);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #6a1b9a;
+    }
+
+    /* --------- Quiz Section --------- */
+    .quiz-question {
+      margin-bottom: 10px;
+    }
+
+    .quiz-option {
+      display: block;
+      margin: 5px 0;
+      padding: 10px;
+      background: #f3f3f3;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .quiz-option:hover {
+      background: #d1c4e9;
+    }
+
+    #quizResult {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* --------- API Joke Section --------- */
+    #joke {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      color: #444;
+      font-style: italic;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #6a1b9a;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #4a148c;
+    }
+
+    /* --------- Responsive Design --------- */
+    @media (max-width: 768px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      header {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>Advanced Styling and JavaScript Project</header>
+
+  <main>
+    <!-- Responsive Design Example -->
+    <section>
+      <h2>Responsive Layout</h2>
+      <p>Resize the browser to see how the design adapts for mobile, tablet, and desktop.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <div style="flex:1; background:#c8e6c9; padding:15px; border-radius:8px;">Box 1</div>
+        <div style="flex:1; background:#bbdefb; padding:15px; border-radius:8px;">Box 2</div>
+        <div style="flex:1; background:#ffcdd2; padding:15px; border-radius:8px;">Box 3</div>
+      </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section>
+      <h2>Interactive Quiz</h2>
+      <div id="quizContainer">
+        <p class="quiz-question">1. What does CSS stand for?</p>
+        <span class="quiz-option" onclick="checkAnswer(this, 'wrong')">Creative Style System</span>
+        <span class="quiz-option" onclick="checkAnswer(this, 'correct')">Cascading Style Sheets</span>
+        <span class="quiz-option" onclick="checkAnswer(this, 'wrong')">Computer Style Syntax</span>
+        
+        <p class="quiz-question">2. Which language is used for DOM manipulation?</p>
+        <span class="quiz-option" onclick="checkAnswer(this, 'correct')">JavaScript</span>
+        <span class="quiz-option" onclick="checkAnswer(this, 'wrong')">Python</span>
+        <span class="quiz-option" onclick="checkAnswer(this, 'wrong')">C++</span>
+      </div>
+      <p id="quizResult"></p>
+    </section>
+
+    <!-- API Section -->
+    <section>
+      <h2>Fetch Data from API</h2>
+      <p>Click the button to get a random joke from a public API.</p>
+      <button onclick="getJoke()">Get a Joke</button>
+      <p id="joke">No joke yet... Click the button!</p>
+    </section>
+  </main>
+
+  <script>
+    // --------- Quiz Script ---------
+    let score = 0;
+    let totalQuestions = 2;
+
+    function checkAnswer(element, status) {
+      if (status === "correct") {
+        element.style.background = "#81c784";
+        score++;
+      } else {
+        element.style.background = "#e57373";
+      }
+      // disable all options for this question
+      let siblings = element.parentNode.querySelectorAll(".quiz-option");
+      siblings.forEach(opt => opt.onclick = null);
+
+      document.getElementById("quizResult").innerText =
+        `Score: ${score} / ${totalQuestions}`;
+    }
+
+    // --------- API Fetch Script ---------
+    async function getJoke() {
+      try {
+        let response = await fetch("https://official-joke-api.appspot.com/random_joke");
+        let data = await response.json();
+        document.getElementById("joke").innerText = data.setup + " - " + data.punchline;
+      } catch (error) {
+        document.getElementById("joke").innerText = "Failed to fetch joke 😢";
+      }
+    }
+  </script>
+</body>
+</html>
